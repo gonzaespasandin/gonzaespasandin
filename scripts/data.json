@@ -1,0 +1,120 @@
+{
+  "hero": {
+    "name": "Gonzalo Espasandin",
+    "prompt": "gonzalo@villa-luro:~",
+    "blocks": [
+      {
+        "cmd": "whoami",
+        "name": true
+      },
+      {
+        "lines": [
+          "Full-Stack Developer. I build products end to end,",
+          "from idea to paying users."
+        ]
+      },
+      {
+        "cmd": "cat now.txt"
+      },
+      {
+        "lines": [
+          "› Full-Stack Developer at Dayco Gaming · 2024 — present",
+          "› After hours: Inpersonator, MiShop, Fútbol Coliseo",
+          "› Escuela Da Vinci graduate · GPA 9.50"
+        ]
+      },
+      {
+        "cmd": "stack --favorites"
+      },
+      {
+        "lines": [
+          "Laravel · Vue · Next · TypeScript · Supabase"
+        ]
+      }
+    ]
+  },
+  "tiles": [
+    {
+      "slug": "inpersonator",
+      "kicker": "AI video SaaS",
+      "title": "Inpersonator",
+      "desc": "Swap people in videos with AI. Credits, plans, payments.",
+      "metrics": [
+        [
+          "30k+",
+          "users"
+        ],
+        [
+          "2.5k",
+          "paying"
+        ],
+        [
+          "146k",
+          "credits sold"
+        ]
+      ],
+      "stack": "Next · TypeScript · Supabase",
+      "url": "https://inpersonator.com.ar/"
+    },
+    {
+      "slug": "mishop",
+      "kicker": "E-commerce",
+      "title": "MiShop",
+      "desc": "Resale storefronts on a wholesale catalog, paid per sale.",
+      "metrics": [
+        [
+          "3k+",
+          "users"
+        ]
+      ],
+      "stack": "Next · TypeScript · PostgreSQL",
+      "url": "https://mishop.ar/"
+    },
+    {
+      "slug": "coliseo",
+      "kicker": "Web game",
+      "title": "Fútbol Coliseo",
+      "desc": "Rank your team's players, head to head.",
+      "metrics": [
+        [
+          "8k+",
+          "matches played"
+        ]
+      ],
+      "stack": "Next.js",
+      "url": "https://futbolcoliseo.com.ar/"
+    },
+    {
+      "slug": "papelitos",
+      "kicker": "Party game",
+      "title": "Papelitos",
+      "desc": "Team guessing game with realtime rooms.",
+      "metrics": [],
+      "stack": "Next · TypeScript · Supabase",
+      "url": "https://papelitos-juego.vercel.app/"
+    },
+    {
+      "slug": "termy",
+      "kicker": "Queue system",
+      "title": "Termy",
+      "desc": "Ticketing with a physical kiosk that prints turns.",
+      "metrics": [
+        [
+          "3",
+          "apps: API, web, kiosk"
+        ]
+      ],
+      "stack": "Laravel · Vue · Python",
+      "url": "https://dayco.com.ar/productos/2"
+    },
+    {
+      "slug": "ophi",
+      "kicker": "Health app · Thesis",
+      "title": "Ophi",
+      "desc": "Scan a barcode, know if it's safe for your diet.",
+      "metrics": [],
+      "stack": "Laravel · Vue",
+      "url": "https://ophi.arcxvi.stream/welcome"
+    }
+  ]
+}
