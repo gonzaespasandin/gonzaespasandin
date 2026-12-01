@@ -2,7 +2,7 @@
 
 <p align="center"><a href="https://gonzaloespasandin.com.ar">gonzaloespasandin.com.ar</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/espasandin-gonzalo/">LinkedIn</a> &nbsp;·&nbsp; <a href="mailto:gonzaloespasandin03@gmail.com">Email</a></p>
 
-<p align="center"><a href="https://inpersonator.com.ar/"><img src="assets/tile-inpersonator.svg" width="423" alt="Inpersonator: AI video SaaS. 30k+ users, 146k credits sold."></a><a href="https://mishop.ar/"><img src="assets/tile-mishop.svg" width="423" alt="MiShop: resale storefronts on a wholesale catalog. ARS 63.7M in sales, 3k sellers, 472k listings."></a><a href="https://futbolcoliseo.com.ar/"><img src="assets/tile-coliseo.svg" width="423" alt="Fútbol Coliseo: rank your team's players. 8k+ matches played."></a><img src="assets/tile-papelitos.svg" width="423" alt="Papelitos: team guessing game with realtime rooms. Currently offline."></p>
+<p align="center"><a href="https://inpersonator.com.ar/"><img src="assets/tile-inpersonator.svg" width="49%" alt="Inpersonator: AI video SaaS. 30k+ users, 146k credits sold."></a><a href="https://mishop.ar/"><img src="assets/tile-mishop.svg" width="49%" alt="MiShop: resale storefronts on a wholesale catalog. ARS 63.7M in sales, 3k sellers, 472k listings."></a><a href="https://futbolcoliseo.com.ar/"><img src="assets/tile-coliseo.svg" width="49%" alt="Fútbol Coliseo: rank your team's players. 8k+ matches played."></a><img src="assets/tile-papelitos.svg" width="49%" alt="Papelitos: team guessing game with realtime rooms. Currently offline."></p>
 
 <p align="center"><img src="assets/fun.svg" width="100%" alt="Pixel Clawd heading a football. Now: shipping with Claude Code, daily. Open to new projects and opportunities."></p>
 
