@@ -4,6 +4,6 @@
 
 <p align="center"><a href="https://inpersonator.com.ar/"><img src="assets/tile-inpersonator.svg" width="423" alt="Inpersonator: AI video SaaS. 30k+ users, 146k credits sold."></a><a href="https://mishop.ar/"><img src="assets/tile-mishop.svg" width="423" alt="MiShop: resale storefronts on a wholesale catalog. ARS 63.7M in sales, 3k sellers, 472k listings."></a><a href="https://futbolcoliseo.com.ar/"><img src="assets/tile-coliseo.svg" width="423" alt="Fútbol Coliseo: rank your team's players. 8k+ matches played."></a><img src="assets/tile-papelitos.svg" width="423" alt="Papelitos: team guessing game with realtime rooms. Currently offline."><a href="https://dayco.com.ar/productos/2"><img src="assets/tile-termy.svg" width="423" alt="Termy: ticketing system with a physical kiosk."></a><a href="https://ophi.arcxvi.stream/welcome"><img src="assets/tile-ophi.svg" width="423" alt="Ophi: scan a barcode, know if it's safe for your diet. Final thesis."></a></p>
 
-<p align="center"><img src="assets/fun.svg" width="100%" alt="Pixel Clawd in a Velez shirt heading a football. Now: shipping with Claude Code, daily. Open to new projects and opportunities."></p>
+<p align="center"><img src="assets/fun.svg" width="100%" alt="Pixel Clawd heading a football. Now: shipping with Claude Code, daily. Open to new projects and opportunities."></p>
 
 <p align="center"><img src="https://komarev.com/ghpvc/?username=gonzaespasandin&label=visitors&color=0a0a0a&style=flat-square" alt="Profile visitors"></p>

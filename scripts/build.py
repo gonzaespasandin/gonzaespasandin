@@ -257,37 +257,21 @@ CLAWD = [  # E = eye
     ".#.#...#.#.",
 ]
 CLAWD_COLOR = "#d97757"
-SHIRT, SHIRT_V = "#f4f4f4", "#1f4fd1"  # Velez: white shirt, blue V
 FUN_W, FUN_H = 846, 180
 JUMP = 6  # px Clawd rises to head the ball
 
 
-def clawd_cells() -> list[list[str]]:
-    """Clawd at 2x resolution wearing a Velez shirt over the torso and arms.
-
-    Cell codes: '#' body, 'E' eye, 'W' shirt, 'B' blue V, '.' empty.
-    """
-    grid = [[ch for ch in row for _ in (0, 1)] for row in CLAWD for _ in (0, 1)]
-    shirt_rows = range(4, 10)  # base rows 2-4: arms + lower torso
-    for r in shirt_rows:
-        for c, ch in enumerate(grid[r]):
-            if ch == "#":
-                grid[r][c] = "W"
-    width = len(grid[0])
-    for k, r in enumerate(shirt_rows):
-        left = 3 + round(k * 1.5)
-        for c in (left, left + 1, width - 1 - left, width - 2 - left):
-            grid[r][c] = "B"
-    return grid
+SCALE = 3
 
 
-def clawd(x, y, px=5):
-    colors = {"#": CLAWD_COLOR, "E": CARD, "W": SHIRT, "B": SHIRT_V}
+def clawd(x, y, px=4):
+    colors = {"#": CLAWD_COLOR, "E": CARD}
     cells = []
-    for r, row in enumerate(clawd_cells()):
+    for r, row in enumerate(CLAWD):
         for c, ch in enumerate(row):
             if ch in colors:
-                cells.append(f'<rect x="{x + c * px}" y="{y + r * px}" width="{px}" height="{px}" fill="{colors[ch]}"/>')
+                cells.append(f'<rect x="{x + c * SCALE * px}" y="{y + r * SCALE * px}" '
+                             f'width="{SCALE * px}" height="{SCALE * px}" fill="{colors[ch]}"/>')
     return "".join(cells)
 
 
@@ -299,11 +283,11 @@ def fun_lines(fun: dict):
 
 
 def fun_svg(fun: dict) -> str:
-    ground, px = 154, 6
+    ground, px = 154, 4
     cx = 70
-    top = ground - len(CLAWD) * 2 * px
+    top = ground - len(CLAWD) * SCALE * px
     ball_r = 11
-    ball_cx, ball_cy = cx + len(CLAWD[0]) * px, top - ball_r - JUMP
+    ball_cx, ball_cy = cx + len(CLAWD[0]) * SCALE * px / 2, top - ball_r - JUMP
     ball = (f'<g class="ball"><g class="spin">'
             f'<circle cx="{ball_cx}" cy="{ball_cy}" r="{ball_r}" fill="{FG}"/>'
             f'<path d="M{ball_cx} {ball_cy - 4}l3.8 2.8-1.5 4.5h-4.6l-1.5-4.5z" fill="{CARD}"/>'
@@ -334,7 +318,7 @@ def fun_svg(fun: dict) -> str:
         f"@keyframes head{{0%,100%{{transform:translateY(-{JUMP}px)}}18%,82%{{transform:none}}}}"
         "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
     )
-    label = f"Pixel Clawd in a Velez shirt heading a football. {' '.join(l.lstrip('› ') for l in fun['lines'])}"
+    label = f"Pixel Clawd heading a football. {' '.join(l.lstrip('› ') for l in fun['lines'])}"
     return svg_doc(FUN_W, FUN_H, label, css, body)
 
 
