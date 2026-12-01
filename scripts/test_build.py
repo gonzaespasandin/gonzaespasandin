@@ -23,7 +23,7 @@ def test_all_chars_in_subset():
     for tile in data["tiles"]:
         mono += tile["kicker"].upper() + "".join(v + l for v, l in tile["metrics"])
         sans += tile["title"] + tile["desc"]
-    mono += data["fun"]["title"].upper() + "".join(data["fun"]["lines"]) + "OFFLINE"
+    mono += data["fun"]["title"].upper() + "".join(data["fun"]["lines"]) + "OFFLINE" + "".join(b.ACTIVITIES)
     assert not b.missing_chars(mono, b.MONO), b.missing_chars(mono, b.MONO)
     assert not b.missing_chars(sans, b.SANS), b.missing_chars(sans, b.SANS)
 

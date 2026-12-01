@@ -272,33 +272,93 @@ def hero_svg(hero: dict) -> tuple[str, list]:
     return svg_doc(HERO_W, height, label, css, body), [(*l, HERO_W - 40 - 10 * 15 - 30) for l in lines_for_test]
 
 
-# ---------- fun: Clawd keepy-uppy ----------
+# ---------- fun: Clawd doing things ----------
 
-CLAWD = [  # E = eye
-    ".#########.",
-    ".#E#####E#.",
-    "###########",
-    "###########",
-    ".#########.",
-    ".#.#...#.#.",
+CLAWD = [  # 18x10, E = eye. Proportions follow the Claude Code mascot.
+    "..##############..",
+    "..##############..",
+    "..###E######E###..",
+    "..###E######E###..",
+    "##################",
+    "##################",
+    "..##############..",
+    "..##############..",
+    "...#.#......#.#...",
+    "...#.#......#.#...",
+]
+BUBBLE = [
+    "...#########...",
+    ".#############.",
+    "###############",
+    "#####oo########",
+    "#####oo##o#####",
+    "#########oo####",
+    "###############",
+    ".#############.",
+    "...#########...",
+]
+LAPTOP = [
+    ".##############.",
+    ".#ssssssssssss#.",
+    ".#ssssssssssss#.",
+    ".#ssssssssssss#.",
+    ".#ssssssssssss#.",
+    ".#ssssssssssss#.",
+    ".#ssssssssssss#.",
+    ".##############.",
+    "bbbbbbbbbbbbbbbb",
+    ".bbbbbbbbbbbbbb.",
+]
+PLATE = [
+    "..##################..",
+    "######################",
+    "..##################..",
+]
+MILANESA = [
+    ".mmmcmmm.",
+    "mmcmmmmcm",
+    "mmmmmcmmm",
+    ".mmmmmmm.",
+]
+FIDEOS = [
+    "..frfrf..",
+    ".ffrrrff.",
+    "frfffrfrf",
+    "fffffffff",
+]
+FORK = [
+    "#.#.#",
+    "#####",
+    "..#..",
+    "..#..",
+    "..#..",
+    "..#..",
 ]
 CLAWD_COLOR = "#d97757"
+PALETTE = {
+    "E": CARD, "o": CLAWD_COLOR, "s": "#111", "b": "#2b2b2b",
+    "m": "#c8843a", "c": "#a5652a", "f": "#f2cf63", "r": "#c9412f",
+}
 FUN_W, FUN_H = 846, 180
-JUMP = 6  # px Clawd rises to head the ball
+JUMP = 6        # px Clawd rises to head the ball
+SCENE_S = 3     # seconds per activity
+ACTIVITIES = ["heading the ball", "thinking...", "shipping code", "lunch: milanesa + fideos"]
 
 
-SCALE = 3
+def sprite(rows, x, y, u, base, cls=""):
+    """Pixel-art sprite: '#' uses `base`, other codes use PALETTE, '.' is empty.
 
-
-def clawd(x, y, px=4):
-    colors = {"#": CLAWD_COLOR, "E": CARD}
-    cells = []
-    for r, row in enumerate(CLAWD):
+    With `cls`, non-base pixels get class `<cls><code>` so they can be animated.
+    """
+    out = []
+    for r, row in enumerate(rows):
         for c, ch in enumerate(row):
-            if ch in colors:
-                cells.append(f'<rect x="{x + c * SCALE * px}" y="{y + r * SCALE * px}" '
-                             f'width="{SCALE * px}" height="{SCALE * px}" fill="{colors[ch]}"/>')
-    return "".join(cells)
+            if ch == ".":
+                continue
+            color = base if ch == "#" else PALETTE[ch]
+            klass = f' class="{cls}{ch}"' if cls and ch != "#" else ""
+            out.append(f'<rect x="{x + c * u}" y="{y + r * u}" width="{u}" height="{u}" fill="{color}"{klass}/>')
+    return "".join(out)
 
 
 def fun_lines(fun: dict):
@@ -308,43 +368,104 @@ def fun_lines(fun: dict):
         yield line, MONO, 15, 500, 0, x, FUN_W - 28
 
 
-def fun_svg(fun: dict) -> str:
-    ground, px = 154, 4
-    cx = 70
-    top = ground - len(CLAWD) * SCALE * px
-    ball_r = 11
-    ball_cx, ball_cy = cx + len(CLAWD[0]) * SCALE * px / 2, top - ball_r - JUMP
-    ball = (f'<g class="ball"><g class="spin">'
-            f'<circle cx="{ball_cx}" cy="{ball_cy}" r="{ball_r}" fill="{FG}"/>'
-            f'<path d="M{ball_cx} {ball_cy - 4}l3.8 2.8-1.5 4.5h-4.6l-1.5-4.5z" fill="{CARD}"/>'
-            f'<path d="M{ball_cx} {ball_cy - 4}V{ball_cy - ball_r}M{ball_cx + 3.8} {ball_cy - 1.2}l5.5-2M{ball_cx - 3.8} {ball_cy - 1.2}l-5.5-2'
-            f'M{ball_cx + 2.3} {ball_cy + 3.3}l3 4.5M{ball_cx - 2.3} {ball_cy + 3.3}l-3 4.5" stroke="{CARD}" stroke-width="1.2"/>'
+def ball(cx, cy, r=11):
+    return (f'<g class="ball"><g class="spin">'
+            f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{FG}"/>'
+            f'<path d="M{cx} {cy - 4}l3.8 2.8-1.5 4.5h-4.6l-1.5-4.5z" fill="{CARD}"/>'
+            f'<path d="M{cx} {cy - 4}V{cy - r}M{cx + 3.8} {cy - 1.2}l5.5-2M{cx - 3.8} {cy - 1.2}l-5.5-2'
+            f'M{cx + 2.3} {cy + 3.3}l3 4.5M{cx - 2.3} {cy + 3.3}l-3 4.5" stroke="{CARD}" stroke-width="1.2"/>'
             f'</g></g>')
+
+
+def scenes(x0, ground):
+    """One SVG group per activity, all around the same Clawd position."""
+    u = 6
+    top = ground - len(CLAWD) * u
+    mid = x0 + len(CLAWD[0]) * u / 2
+    me = '<use href="#cl"/>'
+    heading = f'<g class="hop-me">{me}</g>' + ball(mid, top - 11 - JUMP)
+    thinking = (
+        me
+        + f'<rect x="{mid + 34}" y="{top - 10}" width="6" height="6" fill="{FG}" class="t1"/>'
+        + f'<rect x="{mid + 44}" y="{top - 24}" width="8" height="8" fill="{FG}" class="t2"/>'
+        + f'<g class="t3">{sprite(BUBBLE, mid + 46, top - 64, 4, FG, "b")}</g>'
+    )
+    lx, ly = mid + 6, ground - len(LAPTOP) * 4
+    code = "".join(
+        f'<rect x="{lx + 12 + (i % 2) * 4}" y="{ly + 10 + i * 5}" width="{w}" height="3" fill="{col}" class="code c{i}"/>'
+        for i, (w, col) in enumerate([(20, CLAWD_COLOR), (28, DIM), (16, "#6fbf73"), (24, DIM)])
+    )
+    coding = f'<g class="type-me">{me}</g>' + sprite(LAPTOP, lx, ly, 4, "#3a3a3a") + code
+    pu = 4
+    plate_x = mid - len(PLATE[0]) * pu / 2
+    eating = (
+        f'<g class="chew">{me}</g>'
+        + sprite(PLATE, plate_x, ground - 10, pu, "#e6e6e6")
+        + sprite(MILANESA, plate_x + 10, ground - 26, pu, "#c8843a")
+        + sprite(FIDEOS, plate_x + 50, ground - 26, pu, "#f2cf63")
+        + f'<g class="fork">{sprite(FORK, mid + 40, top + 22, 3, "#b5b5b5")}</g>'
+    )
+    return [heading, thinking, coding, eating], mid
+
+
+def fun_svg(fun: dict) -> str:
+    ground, x0 = 150, 56
+    acts, mid = scenes(x0, ground)
+    n, cycle = len(acts), len(acts) * SCENE_S
+    top = ground - len(CLAWD) * 6
+    groups = []
+    for i, (scene, caption) in enumerate(zip(acts, ACTIVITIES)):
+        delay = -((cycle - i * SCENE_S) % cycle)
+        groups.append(
+            f'<g class="scene s{i}" style="animation-delay:{delay}s">{scene}'
+            + t(mid, 168, caption, "cap", ' text-anchor="middle"') + "</g>"
+        )
     lines = list(fun_lines(fun))
     texts = [t(lines[0][5], 44, lines[0][0], "k")]
     for i, (text, *_rest) in enumerate(lines[1:]):
         texts.append(t(250, 84 + i * 28, text, "o"))
     body = (
+        f'<defs><g id="cl">{sprite(CLAWD, x0, top, 6, CLAWD_COLOR)}</g></defs>'
         f'<rect x="6.5" y="6.5" width="{FUN_W - 13}" height="{FUN_H - 13}" rx="14" fill="{CARD}" stroke="{LINE}"/>'
-        f'<path d="M34 {ground + 0.5}H{cx + 170}" stroke="#2a2a2a" stroke-dasharray="4 6"/>'
-        f'<g class="clawd" shape-rendering="crispEdges">{clawd(cx, top, px)}</g>'
-        + ball
+        f'<path d="M30 {ground + 0.5}H{mid + 96}" stroke="#2a2a2a" stroke-dasharray="4 6"/>'
+        f'<g shape-rendering="crispEdges">{"".join(groups)}</g>'
         + "".join(texts)
     )
-    mono_text = fun["title"].upper() + "".join(fun["lines"])
+    vis = 100 / n
+    mono_text = fun["title"].upper() + "".join(fun["lines"]) + "".join(ACTIVITIES)
     css = fonts_css("", mono_text) + (
         f".k{{font:500 11px M;letter-spacing:1.2px;fill:{DIM}}}"
         f".o{{font:500 15px M;fill:{DIM}}}"
+        f".cap{{font:500 10px M;fill:{FAINT};letter-spacing:.6px}}"
+        f".scene{{opacity:0;animation:scene {cycle}s infinite}}"
+        f"@keyframes scene{{0%,{vis - 0.5:.1f}%{{opacity:1}}{vis:.1f}%,100%{{opacity:0}}}}"
+        # heading
         ".ball{animation:hop 1.1s infinite}"
         ".spin{transform-box:fill-box;transform-origin:center;animation:spin 2.2s linear infinite}"
-        ".clawd{animation:head 1.1s infinite}"
+        ".hop-me{animation:head 1.1s infinite}"
         "@keyframes hop{0%,100%{transform:translateY(0);animation-timing-function:cubic-bezier(.25,.6,.45,1)}"
         "50%{transform:translateY(-46px);animation-timing-function:cubic-bezier(.55,0,.75,.4)}}"
         "@keyframes spin{to{transform:rotate(360deg)}}"
         f"@keyframes head{{0%,100%{{transform:translateY(-{JUMP}px)}}18%,82%{{transform:none}}}}"
-        "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
+        # thinking: bubble trail pops in, idea pixels blink
+        ".t1,.t2,.t3{animation:pop 3s infinite both}.t2{animation-delay:.3s}.t3{animation-delay:.6s}"
+        "@keyframes pop{0%{opacity:0}15%,100%{opacity:1}}"
+        ".bo{animation:idea .9s steps(1) infinite}"
+        "@keyframes idea{50%{opacity:.2}}"
+        # coding: lines type in, Clawd bobs
+        ".code{transform-box:fill-box;transform-origin:left;animation:typeln 1.6s steps(6) infinite both}"
+        ".c1{animation-delay:.2s}.c2{animation-delay:.4s}.c3{animation-delay:.6s}"
+        "@keyframes typeln{0%{transform:scaleX(0)}60%,100%{transform:scaleX(1)}}"
+        ".type-me{animation:bob .35s steps(2) infinite}"
+        "@keyframes bob{50%{transform:translateY(2px)}}"
+        # eating: fork goes up to the face, Clawd chews
+        ".fork{animation:fork 1s ease-in-out infinite}"
+        "@keyframes fork{0%,100%{transform:translateY(14px)}50%{transform:translateY(-6px)}}"
+        ".chew{animation:bob .5s steps(2) infinite}"
+        "@media (prefers-reduced-motion:reduce){*{animation:none!important}.scene{opacity:0}.s0{opacity:1}}"
     )
-    label = f"Pixel Clawd heading a football. {' '.join(l.lstrip('› ') for l in fun['lines'])}"
+    label = ("Pixel Clawd cycling through activities: heading a football, thinking, coding on a laptop, "
+             f"and eating milanesa with fideos. {' '.join(l.lstrip('› ') for l in fun['lines'])}")
     return svg_doc(FUN_W, FUN_H, label, css, body)
 
 
