@@ -50,7 +50,8 @@
         ]
       ],
       "stack": "Next · TypeScript · Supabase",
-      "url": "https://inpersonator.com.ar/"
+      "url": "https://inpersonator.com.ar/",
+      "shot": "shots/inpersonator.webp"
     },
     {
       "slug": "mishop",
@@ -72,7 +73,8 @@
         ]
       ],
       "stack": "Next · TypeScript · PostgreSQL",
-      "url": "https://mishop.ar/"
+      "url": "https://mishop.ar/",
+      "shot": "shots/mishop.webp"
     },
     {
       "slug": "coliseo",
@@ -86,7 +88,8 @@
         ]
       ],
       "stack": "Next.js",
-      "url": "https://futbolcoliseo.com.ar/"
+      "url": "https://futbolcoliseo.com.ar/",
+      "shot": "shots/coliseo.png"
     },
     {
       "slug": "papelitos",
@@ -96,37 +99,15 @@
       "metrics": [],
       "stack": "Next · TypeScript · Supabase",
       "url": null,
-      "status": "offline"
-    },
-    {
-      "slug": "termy",
-      "kicker": "Queue system",
-      "title": "Termy",
-      "desc": "Ticketing with a physical kiosk that prints turns.",
-      "metrics": [
-        [
-          "3",
-          "apps: API, web, kiosk"
-        ]
-      ],
-      "stack": "Laravel · Vue · Python",
-      "url": "https://dayco.com.ar/productos/2"
-    },
-    {
-      "slug": "ophi",
-      "kicker": "Health app · Thesis",
-      "title": "Ophi",
-      "desc": "Scan a barcode, know if it's safe for your diet.",
-      "metrics": [],
-      "stack": "Laravel · Vue",
-      "url": "https://ophi.arcxvi.stream/welcome"
+      "status": "offline",
+      "shot": "shots/papelitos.webp"
     }
   ],
   "fun": {
     "title": "Now",
     "lines": [
       "› Shipping with Claude Code, daily",
-      "› Open to new projects and opportunities"
+      "› Always learning. A new model dropped while you read this"
     ]
   }
 }

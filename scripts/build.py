@@ -18,6 +18,7 @@ from xml.sax.saxutils import escape
 from fontTools import subset
 from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
+from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 FONTS = ROOT / "scripts" / "fonts"
@@ -29,6 +30,7 @@ MONO = FONTS / "JetBrainsMono500-latin.woff2"
 BG, CARD, FG, DIM, FAINT, LINE, ACCENT = "#000", "#0a0a0a", "#ededed", "#8a8a8a", "#6e6e6e", "#1e1e1e", "#ff3b2f"
 
 TILE_W, TILE_H = 423, 196
+SHOT_W, SHOT_H = TILE_W - 14, 186  # screenshot band on top of each tile
 HERO_W = 846
 
 
@@ -106,11 +108,31 @@ def offline_pill(right, top):
             + t(x + 20, top + 14, "OFFLINE", "k", ' style="font-size:10px;letter-spacing:.8px"'))
 
 
+def shot_data_uri(rel: str, dim: bool = False) -> str:
+    """Crop the screenshot's top to the band ratio, 2x for retina, as a WebP data URI."""
+    img = Image.open(ROOT / "scripts" / rel).convert("RGB")
+    img = ImageOps.fit(img, (SHOT_W * 2, SHOT_H * 2), Image.LANCZOS, centering=(0.5, 0.0))
+    if dim:
+        img = ImageOps.grayscale(img).convert("RGB")
+    buf = io.BytesIO()
+    img.save(buf, "WEBP", quality=72, method=6)
+    return "data:image/webp;base64," + base64.b64encode(buf.getvalue()).decode()
+
+
+def shot(tile: dict) -> str:
+    offline = tile.get("status") == "offline"
+    return (
+        f'<clipPath id="c"><path d="M7 21a14 14 0 0 1 14-14h{SHOT_W - 28}a14 14 0 0 1 14 14V{7 + SHOT_H}H7z"/></clipPath>'
+        f'<image href="{shot_data_uri(tile["shot"], offline)}" x="7" y="7" width="{SHOT_W}" height="{SHOT_H}" '
+        f'clip-path="url(#c)" preserveAspectRatio="xMidYMin slice"{' opacity=".45"' if offline else ''}/>'
+        f'<path d="M7 {7.5 + SHOT_H}H{7 + SHOT_W}" stroke="{LINE}"/>'
+    )
+
+
 def tile_svg(tile: dict) -> str:
     x0 = 28
     kicker = tile["kicker"].upper()
     parts = [
-        f'<rect x="6.5" y="6.5" width="{TILE_W - 13}" height="{TILE_H - 13}" rx="14" fill="{CARD}" stroke="{LINE}"/>',
         t(x0, 40, kicker, "k"),
         offline_pill(TILE_W - 28, 26) if tile.get("status") == "offline" else arrow(TILE_W - 42, 30),
         t(x0, 76, tile["title"], "h"),
@@ -134,7 +156,13 @@ def tile_svg(tile: dict) -> str:
         f".s{{font:500 11px M;fill:{FAINT}}}"
     )
     label = f"{tile['title']}: {tile['desc']}"
-    return svg_doc(TILE_W, TILE_H, label, css, "".join(parts))
+    oy = SHOT_H if tile.get("shot") else 0
+    body = (
+        f'<rect x="6.5" y="6.5" width="{TILE_W - 13}" height="{TILE_H + oy - 13}" rx="14" fill="{CARD}" stroke="{LINE}"/>'
+        + (shot(tile) if oy else "")
+        + f'<g transform="translate(0 {oy})">' + "".join(parts) + "</g>"
+    )
+    return svg_doc(TILE_W, TILE_H + oy, label, css, body)
 
 
 def tile_lines(tile: dict):
