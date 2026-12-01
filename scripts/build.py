@@ -29,7 +29,7 @@ MONO = FONTS / "JetBrainsMono500-latin.woff2"
 
 BG, CARD, FG, DIM, FAINT, LINE, ACCENT = "#000", "#0a0a0a", "#ededed", "#8a8a8a", "#6e6e6e", "#1e1e1e", "#ff3b2f"
 
-TILE_W, TILE_H = 423, 196
+TILE_W, TILE_H = 423, 178
 SHOT_W, SHOT_H = TILE_W - 14, 186  # screenshot band on top of each tile
 HERO_W = 846
 
@@ -143,9 +143,8 @@ def tile_svg(tile: dict) -> str:
         parts.append(t(x, 140, value, "v"))
         parts.append(t(x, 157, label, "l"))
         x += max(text_width(value, MONO, 22, 500), text_width(label, MONO, 11, 500)) + 30
-    parts.append(t(x0, 178, tile["stack"], "s"))
 
-    mono_text = kicker + tile["stack"] + "".join(v + l for v, l in tile["metrics"]) + "OFFLINE"
+    mono_text = kicker + "".join(v + l for v, l in tile["metrics"]) + "OFFLINE"
     sans_text = tile["title"] + tile["desc"]
     css = fonts_css(sans_text, mono_text) + (
         f".k{{font:500 11px M;letter-spacing:1.2px;fill:{DIM}}}"
@@ -171,7 +170,6 @@ def tile_lines(tile: dict):
     yield tile["kicker"].upper(), MONO, 11, 500, 1.2, 28, TILE_W - 56
     yield tile["title"], SANS, 26, 600, -0.4, 28, right
     yield tile["desc"], SANS, 14, 400, 0, 28, right
-    yield tile["stack"], MONO, 11, 500, 0, 28, right
 
 
 # ---------- hero ----------
@@ -270,7 +268,7 @@ def hero_svg(hero: dict) -> tuple[str, list]:
         + "@media (prefers-reduced-motion:reduce){*{animation:none!important}.cov{display:none}.dot{opacity:.8}}"
     )
     label = (f"Terminal introducing {hero['name']}: Full-Stack Developer who builds products end to end, "
-             f"from idea to paying users. Full-Stack Developer at Dayco Gaming. Stack: Laravel, Vue, Next, TypeScript, Supabase.")
+             f"from idea to paying users. Full-Stack Developer at Dayco Gaming. Favorite stack: milanesa with fideos; Laravel and Vue, close second.")
     return svg_doc(HERO_W, height, label, css, body), [(*l, HERO_W - 40 - 10 * 15 - 30) for l in lines_for_test]
 
 

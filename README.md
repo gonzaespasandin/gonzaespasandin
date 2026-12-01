@@ -1,4 +1,4 @@
-<img src="assets/hero.svg" width="100%" alt="Terminal introducing Gonzalo Espasandin: Full-Stack Developer who builds products end to end, from idea to paying users. Full-Stack Developer at Dayco Gaming. Stack: Laravel, Vue, Next, TypeScript, Supabase.">
+<img src="assets/hero.svg" width="100%" alt="Terminal introducing Gonzalo Espasandin: Full-Stack Developer who builds products end to end, from idea to paying users. Full-Stack Developer at Dayco Gaming. Favorite stack: milanesa with fideos; Laravel and Vue, close second.">
 
 <p align="center"><a href="https://gonzaloespasandin.com.ar">gonzaloespasandin.com.ar</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/espasandin-gonzalo/">LinkedIn</a> &nbsp;·&nbsp; <a href="mailto:gonzaloespasandin03@gmail.com">Email</a></p>
 

@@ -21,7 +21,7 @@ def test_all_chars_in_subset():
         mono += block.get("cmd", "") + "".join(block.get("lines", []))
     sans = data["hero"]["name"]
     for tile in data["tiles"]:
-        mono += tile["kicker"].upper() + tile["stack"] + "".join(v + l for v, l in tile["metrics"])
+        mono += tile["kicker"].upper() + "".join(v + l for v, l in tile["metrics"])
         sans += tile["title"] + tile["desc"]
     mono += data["fun"]["title"].upper() + "".join(data["fun"]["lines"]) + "OFFLINE"
     assert not b.missing_chars(mono, b.MONO), b.missing_chars(mono, b.MONO)

@@ -20,7 +20,8 @@
         "lines": [
           "› Full-Stack Developer at Dayco Gaming · 2024 — present",
           "› After hours: Inpersonator, MiShop, Fútbol Coliseo",
-          "› Escuela Da Vinci graduate · GPA 9.50"
+          "› Escuela Da Vinci graduate · GPA 9.50",
+          "› Vélez fan. Production outages don't scare me, penalties do."
         ]
       },
       {
@@ -28,7 +29,7 @@
       },
       {
         "lines": [
-          "Laravel · Vue · Next · TypeScript · Supabase"
+          "Milanesa + fideos. Laravel + Vue, close second."
         ]
       }
     ]
@@ -49,7 +50,6 @@
           "credits sold"
         ]
       ],
-      "stack": "Next · TypeScript · Supabase",
       "url": "https://inpersonator.com.ar/",
       "shot": "shots/inpersonator.webp"
     },
@@ -72,7 +72,6 @@
           "listings"
         ]
       ],
-      "stack": "Next · TypeScript · PostgreSQL",
       "url": "https://mishop.ar/",
       "shot": "shots/mishop.webp"
     },
@@ -87,7 +86,6 @@
           "matches played"
         ]
       ],
-      "stack": "Next.js",
       "url": "https://futbolcoliseo.com.ar/",
       "shot": "shots/coliseo.png"
     },
@@ -97,7 +95,6 @@
       "title": "Papelitos",
       "desc": "Team guessing game with realtime rooms.",
       "metrics": [],
-      "stack": "Next · TypeScript · Supabase",
       "url": null,
       "status": "offline",
       "shot": "shots/papelitos.webp"
