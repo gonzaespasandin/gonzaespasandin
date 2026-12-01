@@ -97,13 +97,22 @@ def arrow(x, y):
             f'stroke="{FAINT}" stroke-width="1.5" fill="none" stroke-linecap="round"/>')
 
 
+def offline_pill(right, top):
+    """Same 'offline' pill as the portfolio: red dot + muted uppercase label."""
+    w = text_width("OFFLINE", MONO, 10, 500, 0.8) + 30
+    x = right - w
+    return (f'<rect x="{x:.1f}" y="{top}" width="{w:.1f}" height="20" rx="10" fill="none" stroke="{LINE}"/>'
+            f'<circle cx="{x + 12:.1f}" cy="{top + 10}" r="2.5" fill="{ACCENT}"/>'
+            + t(x + 20, top + 14, "OFFLINE", "k", ' style="font-size:10px;letter-spacing:.8px"'))
+
+
 def tile_svg(tile: dict) -> str:
     x0 = 28
     kicker = tile["kicker"].upper()
     parts = [
         f'<rect x="6.5" y="6.5" width="{TILE_W - 13}" height="{TILE_H - 13}" rx="14" fill="{CARD}" stroke="{LINE}"/>',
         t(x0, 40, kicker, "k"),
-        arrow(TILE_W - 42, 30),
+        offline_pill(TILE_W - 28, 26) if tile.get("status") == "offline" else arrow(TILE_W - 42, 30),
         t(x0, 76, tile["title"], "h"),
         t(x0, 100, tile["desc"], "d"),
     ]
@@ -114,7 +123,7 @@ def tile_svg(tile: dict) -> str:
         x += max(text_width(value, MONO, 22, 500), text_width(label, MONO, 11, 500)) + 30
     parts.append(t(x0, 178, tile["stack"], "s"))
 
-    mono_text = kicker + tile["stack"] + "".join(v + l for v, l in tile["metrics"])
+    mono_text = kicker + tile["stack"] + "".join(v + l for v, l in tile["metrics"]) + "OFFLINE"
     sans_text = tile["title"] + tile["desc"]
     css = fonts_css(sans_text, mono_text) + (
         f".k{{font:500 11px M;letter-spacing:1.2px;fill:{DIM}}}"
@@ -237,6 +246,79 @@ def hero_svg(hero: dict) -> tuple[str, list]:
     return svg_doc(HERO_W, height, label, css, body), [(*l, HERO_W - 40 - 10 * 15 - 30) for l in lines_for_test]
 
 
+# ---------- fun: Clawd keepy-uppy ----------
+
+CLAWD = [  # E = eye
+    ".#########.",
+    ".#E#####E#.",
+    "###########",
+    "###########",
+    ".#########.",
+    ".#.#...#.#.",
+]
+CLAWD_COLOR = "#d97757"
+FUN_W, FUN_H = 846, 180
+
+
+def clawd(x, y, px=8):
+    cells = []
+    for r, row in enumerate(CLAWD):
+        for c, ch in enumerate(row):
+            if ch == "#":
+                cells.append(f'<rect x="{x + c * px}" y="{y + r * px}" width="{px}" height="{px}" fill="{CLAWD_COLOR}"/>')
+            elif ch == "E":
+                cells.append(f'<rect x="{x + c * px}" y="{y + r * px}" width="{px}" height="{px}" fill="{CARD}"/>')
+    return "".join(cells)
+
+
+def fun_lines(fun: dict):
+    x = 250
+    yield fun["title"].upper(), MONO, 11, 500, 1.2, x, FUN_W - 56
+    for line in fun["lines"]:
+        yield line, MONO, 15, 500, 0, x, FUN_W - 28
+
+
+def fun_svg(fun: dict) -> str:
+    ground, px = 150, 10
+    cx = 70
+    top = ground - len(CLAWD) * px
+    ball_r = 10
+    ball_cx, ball_cy = cx + len(CLAWD[0]) * px / 2, top - ball_r
+    ball = (f'<g class="ball"><g class="spin">'
+            f'<circle cx="{ball_cx}" cy="{ball_cy}" r="{ball_r}" fill="{FG}"/>'
+            f'<path d="M{ball_cx} {ball_cy - 4}l3.8 2.8-1.5 4.5h-4.6l-1.5-4.5z" fill="{CARD}"/>'
+            f'<path d="M{ball_cx} {ball_cy - 4}V{ball_cy - ball_r}M{ball_cx + 3.8} {ball_cy - 1.2}l5.5-2M{ball_cx - 3.8} {ball_cy - 1.2}l-5.5-2'
+            f'M{ball_cx + 2.3} {ball_cy + 3.3}l3 4.5M{ball_cx - 2.3} {ball_cy + 3.3}l-3 4.5" stroke="{CARD}" stroke-width="1.2"/>'
+            f'</g></g>')
+    lines = list(fun_lines(fun))
+    texts = [t(lines[0][5], 44, lines[0][0], "k")]
+    for i, (text, *_rest) in enumerate(lines[1:]):
+        texts.append(t(250, 84 + i * 28, text, "o"))
+    body = (
+        f'<rect x="6.5" y="6.5" width="{FUN_W - 13}" height="{FUN_H - 13}" rx="14" fill="{CARD}" stroke="{LINE}"/>'
+        f'<path d="M34 {ground + 0.5}H{cx + 140}" stroke="#2a2a2a" stroke-dasharray="4 6"/>'
+        f'<g class="clawd" shape-rendering="crispEdges">{clawd(cx, top, px)}</g>'
+        + ball
+        + arrow(FUN_W - 42, 30)
+        + "".join(texts)
+    )
+    mono_text = fun["title"].upper() + "".join(fun["lines"])
+    css = fonts_css("", mono_text) + (
+        f".k{{font:500 11px M;letter-spacing:1.2px;fill:{DIM}}}"
+        f".o{{font:500 15px M;fill:{DIM}}}"
+        ".ball{animation:hop 1.1s infinite}"
+        ".spin{transform-box:fill-box;transform-origin:center;animation:spin 2.2s linear infinite}"
+        ".clawd{transform-box:fill-box;transform-origin:center bottom;animation:squash 1.1s infinite}"
+        "@keyframes hop{0%,100%{transform:translateY(0);animation-timing-function:cubic-bezier(.25,.6,.45,1)}"
+        "50%{transform:translateY(-64px);animation-timing-function:cubic-bezier(.55,0,.75,.4)}}"
+        "@keyframes spin{to{transform:rotate(360deg)}}"
+        "@keyframes squash{0%,100%{transform:scale(1.04,.9)}12%,88%{transform:none}}"
+        "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
+    )
+    label = f"Pixel Clawd juggling a football. {' '.join(l.lstrip('› ') for l in fun['lines'])}"
+    return svg_doc(FUN_W, FUN_H, label, css, body)
+
+
 # ---------- build ----------
 
 def load() -> dict:
@@ -254,6 +336,8 @@ def build() -> list[Path]:
         p = ASSETS / f"tile-{tile['slug']}.svg"
         p.write_text(tile_svg(tile), encoding="utf8")
         out.append(p)
+    (ASSETS / "fun.svg").write_text(fun_svg(data["fun"]), encoding="utf8")
+    out.append(ASSETS / "fun.svg")
     return out
 
 

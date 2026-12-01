@@ -45,10 +45,6 @@
           "users"
         ],
         [
-          "2.5k",
-          "paying"
-        ],
-        [
           "146k",
           "credits sold"
         ]
@@ -63,8 +59,16 @@
       "desc": "Resale storefronts on a wholesale catalog, paid per sale.",
       "metrics": [
         [
-          "3k+",
-          "users"
+          "$63.7M",
+          "ARS in sales"
+        ],
+        [
+          "3k",
+          "sellers"
+        ],
+        [
+          "472k",
+          "listings"
         ]
       ],
       "stack": "Next · TypeScript · PostgreSQL",
@@ -91,7 +95,8 @@
       "desc": "Team guessing game with realtime rooms.",
       "metrics": [],
       "stack": "Next · TypeScript · Supabase",
-      "url": "https://papelitos-juego.vercel.app/"
+      "url": null,
+      "status": "offline"
     },
     {
       "slug": "termy",
@@ -116,5 +121,14 @@
       "stack": "Laravel · Vue",
       "url": "https://ophi.arcxvi.stream/welcome"
     }
-  ]
+  ],
+  "fun": {
+    "title": "clawd & me",
+    "lines": [
+      "› Shipping with Claude Code, daily",
+      "› Vélez fan from Villa Luro",
+      "› Click to play a round of Fútbol Coliseo"
+    ],
+    "url": "https://futbolcoliseo.com.ar/"
+  }
 }

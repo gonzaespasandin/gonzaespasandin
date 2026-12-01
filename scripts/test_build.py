@@ -23,6 +23,7 @@ def test_all_chars_in_subset():
     for tile in data["tiles"]:
         mono += tile["kicker"].upper() + tile["stack"] + "".join(v + l for v, l in tile["metrics"])
         sans += tile["title"] + tile["desc"]
+    mono += data["fun"]["title"].upper() + "".join(data["fun"]["lines"]) + "OFFLINE"
     assert not b.missing_chars(mono, b.MONO), b.missing_chars(mono, b.MONO)
     assert not b.missing_chars(sans, b.SANS), b.missing_chars(sans, b.SANS)
 
@@ -37,6 +38,9 @@ def test_lines_fit_width():
         for value, label in tile["metrics"]:
             x += max(b.text_width(value, b.MONO, 22, 500), b.text_width(label, b.MONO, 11, 500)) + 30
         assert x - 30 <= b.TILE_W - 28, f"{tile['slug']} metrics overflow"
+    for text, font, size, wght, sp, x, max_x in b.fun_lines(data["fun"]):
+        w = b.text_width(text, font, size, wght, sp)
+        assert x + w <= max_x, f"fun: {text!r} ends at {x + w:.0f} > {max_x}"
     _, lines = b.hero_svg(data["hero"])
     for text, font, size, wght, sp, x, max_x in lines:
         w = b.text_width(text, font, size, wght, sp)
