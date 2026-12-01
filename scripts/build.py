@@ -257,17 +257,37 @@ CLAWD = [  # E = eye
     ".#.#...#.#.",
 ]
 CLAWD_COLOR = "#d97757"
+SHIRT, SHIRT_V = "#f4f4f4", "#1f4fd1"  # Velez: white shirt, blue V
 FUN_W, FUN_H = 846, 180
+JUMP = 6  # px Clawd rises to head the ball
 
 
-def clawd(x, y, px=8):
-    cells = []
-    for r, row in enumerate(CLAWD):
-        for c, ch in enumerate(row):
+def clawd_cells() -> list[list[str]]:
+    """Clawd at 2x resolution wearing a Velez shirt over the torso and arms.
+
+    Cell codes: '#' body, 'E' eye, 'W' shirt, 'B' blue V, '.' empty.
+    """
+    grid = [[ch for ch in row for _ in (0, 1)] for row in CLAWD for _ in (0, 1)]
+    shirt_rows = range(4, 10)  # base rows 2-4: arms + lower torso
+    for r in shirt_rows:
+        for c, ch in enumerate(grid[r]):
             if ch == "#":
-                cells.append(f'<rect x="{x + c * px}" y="{y + r * px}" width="{px}" height="{px}" fill="{CLAWD_COLOR}"/>')
-            elif ch == "E":
-                cells.append(f'<rect x="{x + c * px}" y="{y + r * px}" width="{px}" height="{px}" fill="{CARD}"/>')
+                grid[r][c] = "W"
+    width = len(grid[0])
+    for k, r in enumerate(shirt_rows):
+        left = 3 + round(k * 1.5)
+        for c in (left, left + 1, width - 1 - left, width - 2 - left):
+            grid[r][c] = "B"
+    return grid
+
+
+def clawd(x, y, px=5):
+    colors = {"#": CLAWD_COLOR, "E": CARD, "W": SHIRT, "B": SHIRT_V}
+    cells = []
+    for r, row in enumerate(clawd_cells()):
+        for c, ch in enumerate(row):
+            if ch in colors:
+                cells.append(f'<rect x="{x + c * px}" y="{y + r * px}" width="{px}" height="{px}" fill="{colors[ch]}"/>')
     return "".join(cells)
 
 
@@ -279,11 +299,11 @@ def fun_lines(fun: dict):
 
 
 def fun_svg(fun: dict) -> str:
-    ground, px = 150, 10
+    ground, px = 154, 6
     cx = 70
-    top = ground - len(CLAWD) * px
-    ball_r = 10
-    ball_cx, ball_cy = cx + len(CLAWD[0]) * px / 2, top - ball_r
+    top = ground - len(CLAWD) * 2 * px
+    ball_r = 11
+    ball_cx, ball_cy = cx + len(CLAWD[0]) * px, top - ball_r - JUMP
     ball = (f'<g class="ball"><g class="spin">'
             f'<circle cx="{ball_cx}" cy="{ball_cy}" r="{ball_r}" fill="{FG}"/>'
             f'<path d="M{ball_cx} {ball_cy - 4}l3.8 2.8-1.5 4.5h-4.6l-1.5-4.5z" fill="{CARD}"/>'
@@ -296,10 +316,9 @@ def fun_svg(fun: dict) -> str:
         texts.append(t(250, 84 + i * 28, text, "o"))
     body = (
         f'<rect x="6.5" y="6.5" width="{FUN_W - 13}" height="{FUN_H - 13}" rx="14" fill="{CARD}" stroke="{LINE}"/>'
-        f'<path d="M34 {ground + 0.5}H{cx + 140}" stroke="#2a2a2a" stroke-dasharray="4 6"/>'
+        f'<path d="M34 {ground + 0.5}H{cx + 170}" stroke="#2a2a2a" stroke-dasharray="4 6"/>'
         f'<g class="clawd" shape-rendering="crispEdges">{clawd(cx, top, px)}</g>'
         + ball
-        + arrow(FUN_W - 42, 30)
         + "".join(texts)
     )
     mono_text = fun["title"].upper() + "".join(fun["lines"])
@@ -308,14 +327,14 @@ def fun_svg(fun: dict) -> str:
         f".o{{font:500 15px M;fill:{DIM}}}"
         ".ball{animation:hop 1.1s infinite}"
         ".spin{transform-box:fill-box;transform-origin:center;animation:spin 2.2s linear infinite}"
-        ".clawd{transform-box:fill-box;transform-origin:center bottom;animation:squash 1.1s infinite}"
+        ".clawd{animation:head 1.1s infinite}"
         "@keyframes hop{0%,100%{transform:translateY(0);animation-timing-function:cubic-bezier(.25,.6,.45,1)}"
-        "50%{transform:translateY(-64px);animation-timing-function:cubic-bezier(.55,0,.75,.4)}}"
+        "50%{transform:translateY(-46px);animation-timing-function:cubic-bezier(.55,0,.75,.4)}}"
         "@keyframes spin{to{transform:rotate(360deg)}}"
-        "@keyframes squash{0%,100%{transform:scale(1.04,.9)}12%,88%{transform:none}}"
+        f"@keyframes head{{0%,100%{{transform:translateY(-{JUMP}px)}}18%,82%{{transform:none}}}}"
         "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
     )
-    label = f"Pixel Clawd juggling a football. {' '.join(l.lstrip('› ') for l in fun['lines'])}"
+    label = f"Pixel Clawd in a Velez shirt heading a football. {' '.join(l.lstrip('› ') for l in fun['lines'])}"
     return svg_doc(FUN_W, FUN_H, label, css, body)
 
 
