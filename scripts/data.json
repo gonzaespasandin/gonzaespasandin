@@ -1,7 +1,7 @@
 {
   "hero": {
     "name": "Gonzalo Espasandin",
-    "prompt": "gonzalo@villa-luro:~",
+    "prompt": "gonzalo@espasandin:~",
     "blocks": [
       {
         "cmd": "whoami",
